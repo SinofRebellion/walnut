@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100c09">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Walnut">
+  <title>Walnut</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body data-visual="okay">
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="mark">Walnut</p>
+        <p class="place">40th &amp; Walnut · University City</p>
+      </div>
+      <button class="status" data-action="sources" type="button">
+        <span class="dot" id="live-dot"></span>
+        <span id="status-label">Checking</span>
+      </button>
+    </header>
+    <main>
+      <section id="view-now" data-view-root="now"></section>
+      <section id="view-hours" data-view-root="hours" hidden></section>
+      <section id="view-scooter" data-view-root="scooter" hidden></section>
+      <section id="view-log" data-view-root="log" hidden></section>
+    </main>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-action="view" data-view="now" class="on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Now
+      </button>
+      <button type="button" data-action="view" data-view="hours">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l4-5 4 3 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Hours
+      </button>
+      <button type="button" data-action="view" data-view="scooter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 17h7l2-7h3M9 7h4l2 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Scooter
+      </button>
+      <button type="button" data-action="view" data-view="log">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8h4M10 12h4M10 16h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Log
+      </button>
+    </nav>
+    <div id="sheet" class="sheet" hidden></div>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
