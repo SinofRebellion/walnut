@@ -1,0 +1,36 @@
+name: Refresh Walnut data
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/refresh-snapshot.mjs
+      - name: Send push if secrets exist
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+        run: node scripts/send-push.mjs
+      - name: Commit snapshot
+        run: |
+          git config user.name "walnut-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/snapshot.json data/push-state.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "Update local snapshot"
+            git push
+          fi

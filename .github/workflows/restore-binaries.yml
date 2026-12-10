@@ -1,0 +1,34 @@
+name: Restore binary assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["b64/**", ".github/workflows/restore-binaries.yml"]
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode binary assets
+        run: |
+          mkdir -p icons fonts
+          for f in b64/*.b64; do
+            name=$(basename "$f" .b64)
+            dir=${name%%_*}
+            file=${name#*_}
+            base64 -d "$f" > "$dir/$file"
+          done
+          ls -la icons fonts
+      - name: Commit decoded assets
+        run: |
+          git config user.name "walnut-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add icons fonts
+          if git diff --cached --quiet; then
+            echo "Binary assets already in place"
+          else
+            git commit -m "Restore binary assets"
+            git push
+          fi
