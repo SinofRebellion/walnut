@@ -1,0 +1,14 @@
+{
+  "name": "walnut",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "refresh": "node scripts/refresh-snapshot.mjs",
+    "vapid": "node scripts/generate-vapid.mjs",
+    "push": "node scripts/send-push.mjs"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
